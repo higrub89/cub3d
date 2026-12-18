@@ -12,7 +12,7 @@
 
 NAME        = cub3D
 CC          = cc
-CFLAGS      = -Wall -Wextra -Werror -O3 -g3 # -O3 para máximo rendimiento
+CFLAGS      = -Wall -Wextra -Werror -O3 -g3 -MMD -MP
 RM          = rm -f
 
 # --- RUTAS ---
@@ -35,7 +35,8 @@ SRC_MAP     = $(addprefix 2_map/, map.c A1_validate_map_closure.c A2_inter_space
 
 # 3. Engine (TU PARTE)
 SRC_ENGINE  = $(addprefix 3_engine/, engine_init.c engine_display.c \
-              engine_hooks.c engine_render.c engine_raycast.c engine_movement.c)
+              engine_hooks.c engine_render.c engine_hud.c \
+              engine_raycast.c engine_movement.c)
 
 # 4. Integration
 SRC_INTEG   = $(addprefix 4_integration/, bridge.c)
@@ -49,6 +50,7 @@ SRC_MAIN    = main.c
 # Unimos todo
 SRCS        = $(addprefix $(SRC_DIR)/, $(SRC_MAIN) $(SRC_PARSE) $(SRC_MAP) $(SRC_ENGINE) $(SRC_INTEG) $(SRC_CLEAN))
 OBJS        = $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRCS))
+DEPS        = $(OBJS:.o=.d)
 
 # --- LIBRERÍAS ---
 LIBFT       = $(LIBFT_DIR)/libft.a
@@ -83,8 +85,10 @@ clean:
 fclean: clean
 	@$(RM) $(NAME)
 	@make -C $(LIBFT_DIR) fclean --no-print-directory
-	@echo "--- DELETE FILE ./Cub3D ---"
+	@echo "--- DELETE FILE ./cub3D ---"
 
 re: fclean all
+
+-include $(DEPS)
 
 .PHONY: all clean fclean re

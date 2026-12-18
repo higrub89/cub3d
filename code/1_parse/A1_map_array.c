@@ -49,21 +49,29 @@ int	ft_open_file(t_grl *grl, const char *map_file)
 	fd = open(map_file, O_RDONLY);
 	if (fd < 0)
 		ft_ctrl_cleanup(grl, NULL, 1);
+	grl->map_fd = fd;
 	return (fd);
 }
 
 char	*ft_read_file_content(t_grl *grl, int fd)
 {
-	ssize_t		bytes_read;
-	static char	buffer[100000];
+	char	chunk[4096];
+	ssize_t	bytes_read;
+	char	*content;
 
-	bytes_read = read(fd, buffer, 100000);
+	content = NULL;
+	bytes_read = read(fd, chunk, sizeof(chunk));
+	while (bytes_read > 0)
+	{
+		content = ft_append_chunk(grl, content, chunk, bytes_read);
+		grl->raw_file = content;
+		bytes_read = read(fd, chunk, sizeof(chunk));
+	}
 	if (bytes_read < 0)
 		ft_ctrl_cleanup(grl, NULL, 1);
-	if (bytes_read == 0)
+	if (!content || *content == '\0')
 		ft_ctrl_cleanup(grl, "File is empty", 1);
-	buffer[bytes_read] = '\0';
-	return (buffer);
+	return (content);
 }
 
 int	ft_count_lines(char *buffer)

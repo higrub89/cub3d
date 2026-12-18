@@ -142,7 +142,9 @@ typedef struct s_grl
 {
 	// Modulo: Parser
 	char		**map;
+	char		*raw_file;
 	char		**map_block;
+	int			map_fd;
 	int			map_start;
 	int			map_end;
 	int			map_height;
@@ -182,6 +184,8 @@ int				ft_count_lines(char *buffer);
 char			**ft_allocate_lines_array(t_grl *grl, int line_count);
 void			ft_split_buffer_lines(char *buffer, char **map);
 void			ft_close_file(t_grl *grl, int fd);
+char			*ft_append_chunk(t_grl *grl, char *dst, char *chunk,
+					ssize_t len);
 
 // B1_headers.c
 void			ft_headers(t_grl *grl);
@@ -262,6 +266,9 @@ void			ft_init_screen_buffer(t_grl *grl);
 void			ft_put_pixel(t_grl *grl, int x, int y, int color);
 void			ft_render_floor_ceiling(t_grl *grl);
 void			ft_raycast_walls(t_grl *grl);
+
+// engine_hud.c
+void			ft_render_hud(t_grl *grl);
 
 // engine_raycast.c
 void			ft_init_ray(t_ray *ray, t_grl *grl, int x);

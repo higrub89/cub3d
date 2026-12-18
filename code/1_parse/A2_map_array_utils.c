@@ -47,8 +47,30 @@ void	ft_split_buffer_lines(char *buffer, char **map)
 	map[map_idx] = NULL;
 }
 
+char	*ft_append_chunk(t_grl *grl, char *dst, char *chunk, ssize_t len)
+{
+	size_t	old_len;
+	char	*joined;
+
+	old_len = 0;
+	if (dst)
+		old_len = ft_strlen(dst);
+	joined = (char *)malloc(old_len + (size_t)len + 1);
+	if (!joined)
+		ft_ctrl_cleanup(grl, "Malloc failed", 1);
+	if (dst)
+	{
+		ft_memcpy(joined, dst, old_len);
+		free(dst);
+	}
+	ft_memcpy(joined + old_len, chunk, (size_t)len);
+	joined[old_len + (size_t)len] = '\0';
+	return (joined);
+}
+
 void	ft_close_file(t_grl *grl, int fd)
 {
+	grl->map_fd = -1;
 	if (close(fd) < 0)
 		ft_ctrl_cleanup(grl, NULL, 1);
 }

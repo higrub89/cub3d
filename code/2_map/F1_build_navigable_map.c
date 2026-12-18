@@ -27,7 +27,6 @@ void	ft_build_navigable_map(t_grl *grl)
 	if (!solid_map)
 		ft_ctrl_cleanup(grl, "Malloc failed", 1);
 	ft_fill_solid_map(grl, solid_map);
-	grl->solid_map = solid_map;
 }
 
 int	**ft_allocate_solid_map(t_grl *grl)
@@ -35,9 +34,10 @@ int	**ft_allocate_solid_map(t_grl *grl)
 	int	**solid_map;
 	int	row;
 
-	solid_map = (int **)malloc(sizeof(int *) * grl->map_height);
+	solid_map = (int **)ft_calloc(grl->map_height, sizeof(int *));
 	if (!solid_map)
 		return (NULL);
+	grl->solid_map = solid_map;
 	row = 0;
 	while (row < grl->map_height)
 	{

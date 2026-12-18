@@ -1,10 +1,10 @@
-NO assets/texturas/color_marble.xpm
-SO assets/texturas/color_wall.xpm
-WE assets/texturas/rough_wall.xpm
-EA assets/texturas/rough_wall.xpm
+NO assets/texturas/color_tiles.xpm
+SO assets/texturas/color_stone.xpm
+WE assets/texturas/color_marble.xpm
+EA assets/texturas/color_tiles_2.xpm
 
-F 10,12,15
-C 45,50,60
+F 38,44,58
+C 18,26,46
 
 
 111111111111111111111111111111111

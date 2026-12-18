@@ -16,6 +16,7 @@
 static void	ft_init_context(t_grl *grl)
 {
 	ft_bzero(grl, sizeof(t_grl));
+	grl->map_fd = -1;
 }
 
 //Divide la ejecución en fases lógicas claras: Parsing -> Lógica -> Motor.

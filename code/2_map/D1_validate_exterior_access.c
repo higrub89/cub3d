@@ -15,6 +15,7 @@
 static int	**ft_create_visited_array(t_grl *grl);
 static int	*ft_allocate_visited_row(int line_len);
 static void	ft_init_visited_row(int *row, int line_len);
+static int	**ft_free_partial_visited(int **visited, int count);
 
 // R4 - Detectar espacios vacíos accesibles desde el exterior
 void	ft_validate_exterior_access(t_grl *grl)
@@ -44,22 +45,36 @@ int	**ft_create_visited_array(t_grl *grl)
 	int	row;
 	int	line_len;
 
-	visited = (int **)malloc(sizeof(int *) * grl->map_height);
+	visited = (int **)ft_calloc(grl->map_height, sizeof(int *));
 	if (!visited)
 		return (NULL);
 	row = 0;
 	while (row < grl->map_height)
 	{
 		if (!grl->map_block[row])
-			return (NULL);
+			return (ft_free_partial_visited(visited, row));
 		line_len = ft_strlen(grl->map_block[row]);
 		visited[row] = ft_allocate_visited_row(line_len);
 		if (!visited[row])
-			return (NULL);
+			return (ft_free_partial_visited(visited, row));
 		ft_init_visited_row(visited[row], line_len);
 		row++;
 	}
 	return (visited);
+}
+
+static int	**ft_free_partial_visited(int **visited, int count)
+{
+	int	i;
+
+	i = 0;
+	while (i < count)
+	{
+		free(visited[i]);
+		i++;
+	}
+	free(visited);
+	return (NULL);
 }
 
 int	*ft_allocate_visited_row(int line_len)

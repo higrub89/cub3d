@@ -25,6 +25,10 @@ double	get_delta_time(t_grl *grl)
 		grl->old_time = current_time;
 	delta = current_time - grl->old_time;
 	grl->old_time = current_time;
+	if (delta < 0.0)
+		delta = 0.0;
+	if (delta > 0.05)
+		delta = 0.05;
 	return (delta);
 }
 
@@ -45,6 +49,18 @@ void	ft_rotate_player_pro(t_grl *grl, double rot_speed)
 		* cos(rot_speed);
 }
 
+static int	ft_is_walkable(t_grl *grl, double x, double y)
+{
+	int	ix;
+	int	iy;
+
+	ix = (int)x;
+	iy = (int)y;
+	if (ix < 0 || ix >= grl->map_width || iy < 0 || iy >= grl->map_height)
+		return (0);
+	return (grl->solid_map[iy][ix] == 0);
+}
+
 static void	ft_apply_move(t_grl *grl, double move_x, double move_y)
 {
 	double	new_x;
@@ -52,17 +68,17 @@ static void	ft_apply_move(t_grl *grl, double move_x, double move_y)
 	double	margin_x;
 	double	margin_y;
 
-	margin_x = 0.1;
-	margin_y = 0.1;
+	margin_x = 0.12;
+	margin_y = 0.12;
 	if (move_x < 0)
-		margin_x = -0.1;
+		margin_x = -0.12;
 	if (move_y < 0)
-		margin_y = -0.1;
+		margin_y = -0.12;
 	new_x = grl->player.pos_x + move_x;
 	new_y = grl->player.pos_y + move_y;
-	if (grl->map_block[(int)grl->player.pos_y][(int)(new_x + margin_x)] != '1')
+	if (ft_is_walkable(grl, new_x + margin_x, grl->player.pos_y))
 		grl->player.pos_x = new_x;
-	if (grl->map_block[(int)(new_y + margin_y)][(int)grl->player.pos_x] != '1')
+	if (ft_is_walkable(grl, grl->player.pos_x, new_y + margin_y))
 		grl->player.pos_y = new_y;
 }
 

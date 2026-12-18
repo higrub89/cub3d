@@ -16,6 +16,11 @@ static void	ft_free_engine(t_grl *grl)
 {
 	int	i;
 
+	if (grl->map_fd >= 0)
+	{
+		close(grl->map_fd);
+		grl->map_fd = -1;
+	}
 	if (grl->engine.screen_buff.img_ptr)
 		mlx_destroy_image(grl->engine.mlx, grl->engine.screen_buff.img_ptr);
 	i = 0;
@@ -73,6 +78,8 @@ void	ft_free(t_grl *grl)
 			free(grl->assets.textures_path[i]);
 	if (grl->map)
 		free(grl->map);
+	if (grl->raw_file)
+		free(grl->raw_file);
 	if (grl->map_block)
 		ft_free_array(grl->map_block);
 	if (grl->solid_map)

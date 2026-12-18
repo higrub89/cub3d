@@ -72,6 +72,7 @@ int	ft_game_loop(t_grl *grl)
 		ft_rotate_player_pro(grl, -rot_speed);
 	ft_render_floor_ceiling(grl);
 	ft_raycast_walls(grl);
+	ft_render_hud(grl);
 	mlx_put_image_to_window(grl->engine.mlx,
 		grl->engine.win,
 		grl->engine.screen_buff.img_ptr,

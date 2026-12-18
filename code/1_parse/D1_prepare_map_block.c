@@ -67,9 +67,10 @@ void	ft_store_map_block(t_grl *grl)
 	if (!grl->map)
 		ft_ctrl_cleanup(grl, "Map array missing", 1);
 	row = grl->map_start;
-	block = (char **)malloc(sizeof(char *) * ((grl->map_end - row) + 2));
+	block = (char **)ft_calloc((grl->map_end - row) + 2, sizeof(char *));
 	if (!block)
 		ft_ctrl_cleanup(grl, "Malloc failed", 1);
+	grl->map_block = block;
 	col = 0;
 	while (row <= grl->map_end)
 	{
@@ -80,5 +81,4 @@ void	ft_store_map_block(t_grl *grl)
 		col++;
 	}
 	block[col] = NULL;
-	grl->map_block = block;
 }
