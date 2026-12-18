@@ -64,9 +64,10 @@ static void	ft_optimize_window_size(t_grl *grl)
 	int	safe_h;
 
 	safe_w = 20;
-	safe_h = 70;
-	mlx_get_screen_size(grl->engine.mlx, &grl->engine.win_w,
-		&grl->engine.win_h);
+	safe_h = 80;
+	ft_detect_monitor(grl);
+	grl->engine.win_x += safe_w / 2;
+	grl->engine.win_y += safe_h / 2;
 	grl->engine.win_w -= safe_w;
 	grl->engine.win_h -= safe_h;
 	if (grl->engine.win_w < 320)
@@ -87,6 +88,7 @@ void	ft_init_motor(t_grl *grl)
 			grl->engine.win_h, "Ruben's Cub3D - Hyperluxury Edition");
 	if (!grl->engine.win)
 		ft_ctrl_cleanup(grl, "Error: mlx_new_window() failed", 1);
+	ft_place_window(grl);
 	ft_init_screen_buffer(grl);
 	ft_load_textures(grl);
 }

@@ -34,8 +34,8 @@ SRC_MAP     = $(addprefix 2_map/, map.c A1_validate_map_closure.c A2_inter_space
               G1_store_player_start.c H1_calculate_final_dimensions.c)
 
 # 3. Engine (TU PARTE)
-SRC_ENGINE  = $(addprefix 3_engine/, engine_init.c engine_hooks.c engine_render.c \
-              engine_raycast.c engine_movement.c)
+SRC_ENGINE  = $(addprefix 3_engine/, engine_init.c engine_display.c \
+              engine_hooks.c engine_render.c engine_raycast.c engine_movement.c)
 
 # 4. Integration
 SRC_INTEG   = $(addprefix 4_integration/, bridge.c)
@@ -53,7 +53,7 @@ OBJS        = $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRCS))
 # --- LIBRERÍAS ---
 LIBFT       = $(LIBFT_DIR)/libft.a
 MLX         = $(MLX_DIR)/libmlx.a
-LIBS        = -L$(LIBFT_DIR) -lft -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
+LIBS        = -L$(LIBFT_DIR) -lft -L$(MLX_DIR) -lmlx -lXext -lX11 -lXrandr -lm
 
 # --- REGLAS ---
 all: $(NAME)

@@ -19,6 +19,8 @@
 
 # include "../libft/inc/libft.h"
 # include "../minilibx-linux/mlx.h"
+# include <X11/Xlib.h>
+# include <X11/extensions/Xrandr.h>
 # include <errno.h>
 # include <fcntl.h>
 # include <math.h>
@@ -107,6 +109,8 @@ typedef struct s_engine
 {
 	void		*mlx;
 	void		*win;
+	int			win_x;
+	int			win_y;
 	int			win_w;
 	int			win_h;
 	t_img		screen_buff;
@@ -244,6 +248,10 @@ void			ft_calculate_final_dimensions(t_grl *grl);
 // engine_init.c
 void			ft_init_motor(t_grl *grl);
 void			ft_load_textures(t_grl *grl);
+
+// engine_display.c
+void			ft_detect_monitor(t_grl *grl);
+void			ft_place_window(t_grl *grl);
 
 // engine_hooks.c
 void			ft_setup_hooks(t_grl *grl);
