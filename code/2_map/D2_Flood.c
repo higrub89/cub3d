@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   D2_Flood.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: almejia- < almejia-@student.42madrid.co    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/25 13:50:13 by almejia-          #+#    #+#             */
+/*   Updated: 2025/11/25 14:13:16 by almejia-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../include/cub3D.h"
 
 static int	ft_is_border_position(t_grl *grl, int row, int col, int line_len);
@@ -83,7 +95,7 @@ void	ft_check_accessible_spaces(t_grl *grl, int **visited)
 			if (grl->map_block[row][col] == '0')
 			{
 				if (visited[row][col])
-					ft_ctrl_cleanUp(grl, "Space accessible from exterior", 1);
+					ft_ctrl_cleanup(grl, "Space accessible from exterior", 1);
 			}
 			col++;
 		}

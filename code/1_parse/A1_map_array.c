@@ -1,60 +1,69 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   A1_map_array.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: almejia- < almejia-@student.42madrid.co    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/25 13:49:17 by almejia-          #+#    #+#             */
+/*   Updated: 2025/11/25 14:13:16 by almejia-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../include/cub3D.h"
 
-// ** para comentarios de estructura. 
+// ** para comentarios de estructura.
 // ** Recolector Responsabilidades.
-void ft_map_array(t_grl *grl, const char *map_file)  // (0xFF.cub) -> (map(array mapeo buffstatic))
+void	ft_map_array(t_grl *grl, const char *map_file)
 {
-    // ** Variables internas. 
-    int 	fd;
-	char 	*buffer;
-	int 	line_count;
+	int		fd;
+	char	*buffer;
+	int		line_count;
 
-    // ** Responsabilidad de 5-10 funciones 
-    ft_validate_file_extension(grl, map_file);              // Validar extension .cub
-    fd = ft_open_file(grl, map_file);                       // Abrir archivo
-	buffer = ft_read_file_content(grl, fd);                 // Leer contenido a buff static
-	line_count = ft_count_lines(buffer);                    // contar lineas -> 
-	grl->map = ft_allocate_lines_array(grl, line_count);    // Reservamos array
-	ft_split_buffer_lines(buffer, grl->map);                // Mapear array 
-	ft_close_file(grl, fd);                                 // Cerrar archivo 
-    // imprimir_vector(grl->map);         // Prueba provisional antes de sacar lines. 
+	ft_validate_file_extension(grl, map_file);
+	fd = ft_open_file(grl, map_file);
+	buffer = ft_read_file_content(grl, fd);
+	line_count = ft_count_lines(buffer);
+	grl->map = ft_allocate_lines_array(grl, line_count);
+	ft_split_buffer_lines(buffer, grl->map);
+	ft_close_file(grl, fd);
 }
 
-void ft_validate_file_extension(t_grl *grl, const char *map_file)
+void	ft_validate_file_extension(t_grl *grl, const char *map_file)
 {
 	int	len;
-	
-	if (!map_file) // Exista valor en 0XFF (map_file)
-		ft_ctrl_cleanUp(grl, "File does not exist", 1);
-	len = ft_strlen(map_file); 
-	if (len < 4) // Si tiene menos de 4 caracteres, no puede ser ".cub"
-		ft_ctrl_cleanUp(grl, "Filename wrong", 1);
-	if (ft_strncmp(map_file + len - 4, ".cub", 4) != 0) // Validar extension
-		ft_ctrl_cleanUp(grl, "Wrong Extension", 1);
+
+	if (!map_file)
+		ft_ctrl_cleanup(grl, "File does not exist", 1);
+	len = ft_strlen(map_file);
+	if (len < 4)
+		ft_ctrl_cleanup(grl, "Filename wrong", 1);
+	if (ft_strncmp(map_file + len - 4, ".cub", 4) != 0)
+		ft_ctrl_cleanup(grl, "Wrong Extension", 1);
 }
 
-int ft_open_file(t_grl *grl, const char *map_file)
+int	ft_open_file(t_grl *grl, const char *map_file)
 {
-	int fd;
+	int	fd;
 
-	fd = open(map_file, O_RDONLY);	// Abrimos archivo 
+	fd = open(map_file, O_RDONLY);
 	if (fd < 0)
-		ft_ctrl_cleanUp(grl, NULL, 1);
+		ft_ctrl_cleanup(grl, NULL, 1);
 	return (fd);
 }
 
-char *ft_read_file_content(t_grl *grl, int fd)
+char	*ft_read_file_content(t_grl *grl, int fd)
 {
-	static char	buffer[100000]; // creamos buffer estatico 100,000 bytes
 	ssize_t		bytes_read;
+	static char	buffer[100000];
 
-	bytes_read = read(fd, buffer, 100000); // Rellenamos el mapa de forma lineal. 
+	bytes_read = read(fd, buffer, 100000);
 	if (bytes_read < 0)
-		ft_ctrl_cleanUp(grl, NULL, 1);
+		ft_ctrl_cleanup(grl, NULL, 1);
 	if (bytes_read == 0)
-		ft_ctrl_cleanUp(grl, "File is empty", 1);
+		ft_ctrl_cleanup(grl, "File is empty", 1);
 	buffer[bytes_read] = '\0';
-	return (buffer);	// devolvemos buffer con los datos del .cub
+	return (buffer);
 }
 
 int	ft_count_lines(char *buffer)

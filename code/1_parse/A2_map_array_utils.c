@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   A2_map_array_utils.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: almejia- < almejia-@student.42madrid.co    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/25 13:49:22 by almejia-          #+#    #+#             */
+/*   Updated: 2025/11/25 14:13:16 by almejia-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../include/cub3D.h"
 
 char	**ft_allocate_lines_array(t_grl *grl, int line_count)
@@ -6,7 +18,7 @@ char	**ft_allocate_lines_array(t_grl *grl, int line_count)
 
 	lines = (char **)malloc(sizeof(char *) * (line_count + 1));
 	if (!lines)
-		ft_ctrl_cleanUp(grl, "Malloc failed", 1);
+		ft_ctrl_cleanup(grl, "Malloc failed", 1);
 	return (lines);
 }
 
@@ -38,6 +50,5 @@ void	ft_split_buffer_lines(char *buffer, char **map)
 void	ft_close_file(t_grl *grl, int fd)
 {
 	if (close(fd) < 0)
-		ft_ctrl_cleanUp(grl, NULL, 1);
+		ft_ctrl_cleanup(grl, NULL, 1);
 }
-

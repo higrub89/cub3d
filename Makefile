@@ -1,6 +1,12 @@
 # **************************************************************************** #
 #                                                                              #
-#    Makefile (Cub3D - Edición Fórmula 1)                                      #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: rhiguita <rhiguita@student.42madrid.com>   +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2025/11/24 12:38:40 by rhiguita          #+#    #+#              #
+#    Updated: 2025/11/24 12:38:43 by rhiguita         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -28,8 +34,8 @@ SRC_MAP     = $(addprefix 2_map/, map.c A1_validate_map_closure.c A2_inter_space
               G1_store_player_start.c H1_calculate_final_dimensions.c)
 
 # 3. Engine (TU PARTE)
-SRC_ENGINE  = $(addprefix 3_engine/, engine_init.c engine_hooks.c engine_render.c \
-              engine_raycast.c engine_movement.c)
+SRC_ENGINE  = $(addprefix 3_engine/, engine_init.c engine_display.c \
+              engine_hooks.c engine_render.c engine_raycast.c engine_movement.c)
 
 # 4. Integration
 SRC_INTEG   = $(addprefix 4_integration/, bridge.c)
@@ -47,37 +53,37 @@ OBJS        = $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRCS))
 # --- LIBRERÍAS ---
 LIBFT       = $(LIBFT_DIR)/libft.a
 MLX         = $(MLX_DIR)/libmlx.a
-LIBS        = -L$(LIBFT_DIR) -lft -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
+LIBS        = -L$(LIBFT_DIR) -lft -L$(MLX_DIR) -lmlx -lXext -lX11 -lXrandr -lm
 
 # --- REGLAS ---
 all: $(NAME)
 
 $(NAME): $(LIBFT) $(MLX) $(OBJS)
-	@echo "🏎️  Ensamblando $(NAME)..."
+	@echo "--- CREATION ./$(NAME)..."
 	@$(CC) $(CFLAGS) $(OBJS) $(LIBS) -o $(NAME)
-	@echo "✅  ¡Cub3D LISTO PARA COMPETIR!"
+	@echo "✅  SUCCESSFUL COMPILATION  ✅"
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
 	@$(CC) $(CFLAGS) -I$(INC_DIR) -I$(LIBFT_DIR)/inc -I$(MLX_DIR) -c $< -o $@
-	@echo "🔧 Compilando: $<"
+	@echo "🔧 Compiling: $<"
 
 $(LIBFT):
 	@make -C $(LIBFT_DIR) --no-print-directory
 
 $(MLX):
-	@make -C $(MLX_DIR) --no-print-directory
+	@make -C $(MLX_DIR) --no-print-directory > /dev/null 2>&1
 
 clean:
 	@$(RM) -r $(OBJ_DIR)
-	@make -C $(LIBFT_DIR) clean --no-print-directory
-	@make -C $(MLX_DIR) clean --no-print-directory
-	@echo "🧹 Objetos limpios."
+	@make -C $(LIBFT_DIR) clean --no-print-directory > /dev/null 2>&1
+	@make -C $(MLX_DIR) clean --no-print-directory > /dev/null 2>&1
+	@echo "--- DELETION OF OBJECT FILES ---"
 
 fclean: clean
 	@$(RM) $(NAME)
 	@make -C $(LIBFT_DIR) fclean --no-print-directory
-	@echo "🗑️  Todo eliminado."
+	@echo "--- DELETE FILE ./Cub3D ---"
 
 re: fclean all
 

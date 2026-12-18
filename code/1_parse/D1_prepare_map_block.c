@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   D1_prepare_map_block.c                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: almejia- < almejia-@student.42madrid.co    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/25 13:49:32 by almejia-          #+#    #+#             */
+/*   Updated: 2025/11/25 14:13:16 by almejia-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../include/cub3D.h"
 
 static void	ft_clean_map_line(t_grl *grl, char *line);
@@ -10,7 +22,7 @@ void	ft_prepare_map_block(t_grl *grl)
 	int	height;
 
 	if (!grl || !grl->map)
-		ft_ctrl_cleanUp(grl, "Map data missing", 1);
+		ft_ctrl_cleanup(grl, "Map data missing", 1);
 	row = grl->map_start;
 	height = 0;
 	while (row <= grl->map_end)
@@ -28,7 +40,7 @@ void	ft_clean_map_line(t_grl *grl, char *line)
 	int	col;
 
 	if (!line)
-		ft_ctrl_cleanUp(grl, "Empty map line", 1);
+		ft_ctrl_cleanup(grl, "Empty map line", 1);
 	col = 0;
 	while (line[col] != '\0')
 	{
@@ -41,29 +53,29 @@ void	ft_clean_map_line(t_grl *grl, char *line)
 
 void	ft_validate_map_character(t_grl *grl, char c)
 {
-	if (c != '0' && c != '1' && c != 'N' && c != 'S'
-		&& c != 'E' && c != 'W' && c != ' ')
-		ft_ctrl_cleanUp(grl, "Invalid map character", 1);
+	if (c != '0' && c != '1' && c != 'N' && c != 'S' && c != 'E' && c != 'W'
+		&& c != ' ')
+		ft_ctrl_cleanup(grl, "Invalid map character", 1);
 }
 
 void	ft_store_map_block(t_grl *grl)
 {
-	int	row;
-	int	col;
+	int		row;
+	int		col;
 	char	**block;
 
 	if (!grl->map)
-		ft_ctrl_cleanUp(grl, "Map array missing", 1);
+		ft_ctrl_cleanup(grl, "Map array missing", 1);
 	row = grl->map_start;
 	block = (char **)malloc(sizeof(char *) * ((grl->map_end - row) + 2));
 	if (!block)
-		ft_ctrl_cleanUp(grl, "Malloc failed", 1);
+		ft_ctrl_cleanup(grl, "Malloc failed", 1);
 	col = 0;
 	while (row <= grl->map_end)
 	{
 		block[col] = ft_strdup(grl->map[row]);
 		if (!block[col])
-			ft_ctrl_cleanUp(grl, "Malloc failed", 1);
+			ft_ctrl_cleanup(grl, "Malloc failed", 1);
 		row++;
 		col++;
 	}

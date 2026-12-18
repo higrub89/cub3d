@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   G1_store_player_start.c                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: almejia- < almejia-@student.42madrid.co    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/25 13:50:21 by almejia-          #+#    #+#             */
+/*   Updated: 2025/11/25 14:15:39 by almejia-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../include/cub3D.h"
 
 static int	ft_search_player_in_row(t_grl *grl, int row);
@@ -10,12 +22,12 @@ void	ft_store_player_start(t_grl *grl)
 	int	row;
 
 	if (!grl || !grl->map_block)
-		ft_ctrl_cleanUp(grl, "Map block missing", 1);
+		ft_ctrl_cleanup(grl, "Map block missing", 1);
 	row = 0;
 	while (row < grl->map_height)
 	{
 		if (!grl->map_block[row])
-			ft_ctrl_cleanUp(grl, "Map line missing", 1);
+			ft_ctrl_cleanup(grl, "Map line missing", 1);
 		if (ft_search_player_in_row(grl, row))
 			return ;
 		row++;
@@ -60,4 +72,3 @@ int	ft_is_player_char(char c)
 		return (1);
 	return (0);
 }
-

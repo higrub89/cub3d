@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   D1_validate_exterior_access.c                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: almejia- < almejia-@student.42madrid.co    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/25 13:50:11 by almejia-          #+#    #+#             */
+/*   Updated: 2025/11/25 14:13:16 by almejia-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../include/cub3D.h"
 
 static int	**ft_create_visited_array(t_grl *grl);
@@ -11,10 +23,10 @@ void	ft_validate_exterior_access(t_grl *grl)
 	int	row;
 
 	if (!grl || !grl->map_block)
-		ft_ctrl_cleanUp(grl, "Map block missing", 1);
+		ft_ctrl_cleanup(grl, "Map block missing", 1);
 	visited = ft_create_visited_array(grl);
 	if (!visited)
-		ft_ctrl_cleanUp(grl, "Malloc failed", 1);
+		ft_ctrl_cleanup(grl, "Malloc failed", 1);
 	ft_flood_fill_from_borders(grl, visited);
 	ft_check_accessible_spaces(grl, visited);
 	row = 0;

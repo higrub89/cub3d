@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   B1_validate_player_start.c                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: almejia- < almejia-@student.42madrid.co    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/25 13:49:45 by almejia-          #+#    #+#             */
+/*   Updated: 2025/11/25 14:13:16 by almejia-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../include/cub3D.h"
 
 static int	ft_count_player_positions(t_grl *grl);
@@ -9,12 +21,12 @@ void	ft_validate_player_start(t_grl *grl)
 	int	count;
 
 	if (!grl || !grl->map_block)
-		ft_ctrl_cleanUp(grl, "Map block missing", 1);
+		ft_ctrl_cleanup(grl, "Map block missing", 1);
 	count = ft_count_player_positions(grl);
 	if (count == 0)
-		ft_ctrl_cleanUp(grl, "Player start position missing", 1);
+		ft_ctrl_cleanup(grl, "Player start position missing", 1);
 	if (count > 1)
-		ft_ctrl_cleanUp(grl, "Multiple player start positions", 1);
+		ft_ctrl_cleanup(grl, "Multiple player start positions", 1);
 }
 
 int	ft_count_player_positions(t_grl *grl)
@@ -51,4 +63,3 @@ int	ft_is_player_char(char c)
 		return (1);
 	return (0);
 }
-

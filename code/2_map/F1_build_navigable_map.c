@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   F1_build_navigable_map.c                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: almejia- < almejia-@student.42madrid.co    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/25 13:50:18 by almejia-          #+#    #+#             */
+/*   Updated: 2025/11/25 14:15:24 by almejia-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../include/cub3D.h"
 
 static int	**ft_allocate_solid_map(t_grl *grl);
@@ -10,10 +22,10 @@ void	ft_build_navigable_map(t_grl *grl)
 	int	**solid_map;
 
 	if (!grl || !grl->map_block)
-		ft_ctrl_cleanUp(grl, "Map block missing", 1);
+		ft_ctrl_cleanup(grl, "Map block missing", 1);
 	solid_map = ft_allocate_solid_map(grl);
 	if (!solid_map)
-		ft_ctrl_cleanUp(grl, "Malloc failed", 1);
+		ft_ctrl_cleanup(grl, "Malloc failed", 1);
 	ft_fill_solid_map(grl, solid_map);
 	grl->solid_map = solid_map;
 }
@@ -46,7 +58,7 @@ void	ft_fill_solid_map(t_grl *grl, int **solid_map)
 	while (row < grl->map_height)
 	{
 		if (!grl->map_block[row])
-			ft_ctrl_cleanUp(grl, "Map line missing", 1);
+			ft_ctrl_cleanup(grl, "Map line missing", 1);
 		col = 0;
 		while (col < grl->map_width)
 		{
@@ -63,4 +75,3 @@ int	ft_is_solid_cell(char c)
 		return (1);
 	return (0);
 }
-
